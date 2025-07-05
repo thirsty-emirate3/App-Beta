@@ -1,87 +1,104 @@
 import Speech
-import AVFoundation // マイクを扱うために必要
+import AVFoundation
 
-// @Publishedプロパティを使うために、ObservableObjectに準拠させる
 class SpeechRecognizer: NSObject, ObservableObject {
     
-    // 最終的に変換されたテキストをViewに通知するためのプロパティ
-    @Published var transcribedText: String = ""
+    enum RecognizerError: Error {
+        case nilRecognizer, notAuthorized, notPermitted, audioError(String)
+    }
     
-    // Appleの音声認識エンジン
-    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))!
-    // マイクからの音声入力を処理するエンジン
-    private let audioEngine = AVAudioEngine()
-    // 音声認識のリクエスト
-    private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
-    // 認識タスクの状態を管理
-    private var recognitionTask: SFSpeechRecognitionTask?
-
-    // 録音を開始するメインの関数
-    func startRecording() {
-        // 以前のタスクが残っていればキャンセル
-        if recognitionTask != nil {
-            recognitionTask?.cancel()
-            recognitionTask = nil
+    private var audioEngine: AVAudioEngine?
+    private var request: SFSpeechAudioBufferRecognitionRequest?
+    private var task: SFSpeechRecognitionTask?
+    private let recognizer: SFSpeechRecognizer?
+    
+    override init() {
+        recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+        super.init()
+    }
+    
+    // 1. 許可申請だけを行う関数を新設
+    func requestPermissions() async throws {
+        guard await SFSpeechRecognizer.hasAuthorizationToRecognize() else {
+            throw RecognizerError.notAuthorized
         }
         
-        // アプリのオーディオセッションを設定
-        let audioSession = AVAudioSession.sharedInstance()
-        do {
-            try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
-            try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
-        } catch {
-            print("オーディオセッションの設定に失敗しました")
-            return
+        await AVAudioApplication.requestRecordPermission()
+        guard await AVAudioApplication.shared.recordPermission == .granted else {
+            throw RecognizerError.notPermitted
+        }
+    }
+    
+    // 2. 許可がある前提で、録音と文字起こしだけを行う関数に修正
+    func transcribe() async throws -> String {
+        guard let recognizer = recognizer, recognizer.isAvailable else {
+            throw RecognizerError.nilRecognizer
         }
         
-        // 認識リクエストを作成
-        recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
-        guard let recognitionRequest = recognitionRequest else { fatalError("リクエストを作成できませんでした") }
-        recognitionRequest.shouldReportPartialResults = true // 途中結果も取得する設定（今回は使わないが一般的）
-        
-        // 認識タスクを作成し、結果を処理
-        recognitionTask = speechRecognizer.recognitionTask(with: recognitionRequest) { result, error in
-            if let result = result {
-                // 認識が完了したら、最終的なテキストをプロパティに格納
-                if result.isFinal {
-                    self.transcribedText = result.bestTranscription.formattedString
+        return try await withCheckedThrowingContinuation { continuation in
+            do {
+                let (audioEngine, request) = try Self.prepareEngine()
+                self.audioEngine = audioEngine
+                self.request = request
+                
+                self.task = recognizer.recognitionTask(with: request) { result, error in
+                    if let error = error {
+                        self.stopRecording()
+                        continuation.resume(throwing: error)
+                        return
+                    }
+                    
+                    if let result = result, result.isFinal {
+                        continuation.resume(returning: result.bestTranscription.formattedString)
+                        self.stopRecording()
+                    }
                 }
+            } catch {
+                continuation.resume(throwing: error)
             }
-            
-            if error != nil {
-                // エラーがあればエンジンを停止
-                self.audioEngine.stop()
-                self.audioEngine.inputNode.removeTap(onBus: 0)
-                self.recognitionRequest = nil
-                self.recognitionTask = nil
-            }
-        }
-        
-        // マイク入力を準備
-        let recordingFormat = audioEngine.inputNode.outputFormat(forBus: 0)
-        audioEngine.inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
-            self.recognitionRequest?.append(buffer)
-        }
-        
-        // エンジンを起動
-        do {
-            try audioEngine.start()
-        } catch {
-            print("オーディオエンジンの起動に失敗しました")
         }
     }
     
-    // 録音を停止する関数
     func stopRecording() {
-        audioEngine.stop()
-        audioEngine.inputNode.removeTap(onBus: 0) // マイクからの入力受付を停止
-        recognitionRequest?.endAudio() // 音声の終わりを通知
+        request?.endAudio()
+        audioEngine?.stop()
+        audioEngine?.inputNode.removeTap(onBus: 0)
+        task?.finish()
+        
+        request = nil
+        task = nil
+        audioEngine = nil
     }
     
-    // 許可を求める関数（変更なし）
-    func requestAuthorization() {
-        SFSpeechRecognizer.requestAuthorization { authStatus in
-            // ...
+    private static func prepareEngine() throws -> (AVAudioEngine, SFSpeechAudioBufferRecognitionRequest) {
+        let audioEngine = AVAudioEngine()
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = false
+        
+        let audioSession = AVAudioSession.sharedInstance()
+        try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
+        try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
+        
+        let inputNode = audioEngine.inputNode
+        let recordingFormat = inputNode.outputFormat(forBus: 0)
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
+            request.append(buffer)
+        }
+        
+        audioEngine.prepare()
+        try audioEngine.start()
+        
+        return (audioEngine, request)
+    }
+}
+
+// 拡張機能は変更なし
+extension SFSpeechRecognizer {
+    static func hasAuthorizationToRecognize() async -> Bool {
+        await withCheckedContinuation { continuation in
+            requestAuthorization { status in
+                continuation.resume(returning: status == .authorized)
+            }
         }
     }
 }

@@ -1,149 +1,146 @@
 import SwiftUI
+import SwiftData
 
 struct CalendarView: View {
-    @State private var currentDate = Date()
+    // 1. SwiftDataから全ての日記データを自動で取得する
+    @Query(sort: \DiaryEntry.date, order: .reverse) private var diaryEntries: [DiaryEntry]
     
+    // 現在表示している月
+    @State private var currentMonth = Date()
+
     var body: some View {
         VStack {
-            // 月のヘッダー
+            // 月の表示と、月を切り替えるためのボタン
             HStack {
-                Button(action: previousMonth) {
+                Button(action: { changeMonth(by: -1) }) {
                     Image(systemName: "chevron.left")
-                        .font(.title2)
                 }
-                
                 Spacer()
-                
-                Text(monthYearString)
+                Text(monthTitle(from: currentMonth))
                     .font(.title2)
                     .fontWeight(.bold)
-                
                 Spacer()
-                
-                Button(action: nextMonth) {
+                Button(action: { changeMonth(by: 1) }) {
                     Image(systemName: "chevron.right")
-                        .font(.title2)
                 }
             }
-            .padding(.horizontal)
-            
-            // 曜日ヘッダー
+            .padding()
+
+            // 曜日のヘッダー
             HStack {
                 ForEach(["日", "月", "火", "水", "木", "金", "土"], id: \.self) { day in
                     Text(day)
                         .frame(maxWidth: .infinity)
-                        .font(.caption)
-                        .fontWeight(.medium)
                 }
             }
-            .padding(.horizontal)
-            
-            // カレンダーグリッド
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 8) {
-                ForEach(daysInMonth, id: \.self) { date in
+            .padding(.horizontal, 8)
+
+            // 日付のグリッド表示
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7)) {
+                ForEach(Array(generateDates(for: currentMonth).enumerated()), id: \.offset) { index, date in
                     if let date = date {
-                        NavigationLink(destination: DairyDetailView()) {
-                            DayCell(date: date)
-                        }
-                        .buttonStyle(PlainButtonStyle())
+                        let entry = findEntry(for: date)
+                        DateCell(date: date, entry: entry)
                     } else {
-                        Color.clear
-                            .frame(height: 60)
+                        // 月の始まりの空白を埋めるための空のビュー
+                        Rectangle().fill(Color.clear)
                     }
                 }
             }
-            .padding(.horizontal)
-            
-            Spacer()
         }
-        .padding(.top)
+        .navigationTitle("カレンダー")
     }
     
-    private var monthYearString: String {
+    // --- 以下はカレンダー表示のためのヘルパー関数 ---
+    
+    private func monthTitle(from date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy年M月"
-        formatter.locale = Locale(identifier: "ja_JP")
-        return formatter.string(from: currentDate)
+        formatter.dateFormat = "YYYY年 M月"
+        return formatter.string(from: date)
     }
-    
-    private var daysInMonth: [Date?] {
+
+    private func changeMonth(by amount: Int) {
+        if let newMonth = Calendar.current.date(byAdding: .month, value: amount, to: currentMonth) {
+            currentMonth = newMonth
+        }
+    }
+
+    private func generateDates(for month: Date) -> [Date?] {
         let calendar = Calendar.current
-        let startOfMonth = calendar.dateInterval(of: .month, for: currentDate)?.start ?? currentDate
-        let firstWeekday = calendar.component(.weekday, from: startOfMonth)
-        let daysInMonth = calendar.range(of: .day, in: .month, for: currentDate)?.count ?? 0
-        
-        var days: [Date?] = []
-        
-        // 前月の日付を追加（空セル）
-        for _ in 1..<firstWeekday {
-            days.append(nil)
+        guard let monthInterval = calendar.dateInterval(of: .month, for: month) else { return [] }
+
+        let firstDayOfMonth = monthInterval.start.startOfDay // ← 普通のletに変更
+
+        guard let firstWeekday = calendar.ordinality(of: .weekday, in: .weekOfMonth, for: firstDayOfMonth) else {
+            return []
         }
+
+        var dates: [Date?] = Array(repeating: nil, count: firstWeekday - 1)
         
-        // 当月の日付を追加
+        let daysInMonth = calendar.range(of: .day, in: .month, for: month)!.count
         for day in 1...daysInMonth {
-            if let date = calendar.date(byAdding: .day, value: day - 1, to: startOfMonth) {
-                days.append(date)
-            }
+            dates.append(calendar.date(byAdding: .day, value: day - 1, to: firstDayOfMonth)!)
         }
         
-        return days
+        return dates
     }
-    
-    private func previousMonth() {
-        if let newDate = Calendar.current.date(byAdding: .month, value: -1, to: currentDate) {
-            currentDate = newDate
-        }
-    }
-    
-    private func nextMonth() {
-        if let newDate = Calendar.current.date(byAdding: .month, value: 1, to: currentDate) {
-            currentDate = newDate
-        }
+
+    private func findEntry(for date: Date) -> DiaryEntry? {
+        diaryEntries.first { Calendar.current.isDate($0.date, inSameDayAs: date) }
     }
 }
 
-struct DayCell: View {
+// カレンダーの日付マス一つ一つを表すビュー
+struct DateCell: View {
     let date: Date
-    @State private var score: Int = 0
-    
+    let entry: DiaryEntry?
+
     var body: some View {
         VStack {
-            ZStack {
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(borderColor, lineWidth: 2)
-                    .frame(height: 50)
-                
-                VStack(spacing: 2) {
-                    Image(systemName: "photo.fill")
-                        .font(.system(size: 16))
-                        .foregroundColor(.blue)
-                    
-                    Text("\(Calendar.current.component(.day, from: date))")
-                        .font(.caption)
-                        .fontWeight(.medium)
+            Text("\(Calendar.current.component(.day, from: date))")
+                .font(.footnote)
+                .foregroundStyle(isToday ? .white : .primary)
+                .frame(width: 24, height: 24)
+                .background(isToday ? Color.red : Color.clear)
+                .clipShape(Circle())
+
+            if let entry = entry {
+                // 日記がある場合は、NavigationLinkで詳細画面に飛べるようにする
+                NavigationLink(destination: DiaryDetailView(entry: entry)) {
+                    Image(systemName: "ladybug.fill")
+                        .font(.title2)
+                        .foregroundStyle(scoreColor(for: entry.score))
+                        .overlay(
+                            Circle()
+                                .stroke(scoreColor(for: entry.score), lineWidth: 2)
+                                .frame(width: 40, height: 40)
+                        )
                 }
+            } else {
+                // 日記がない場合は、透明なアイコンで場所だけ確保
+                Image(systemName: "ladybug.fill")
+                    .font(.title2)
+                    .opacity(0)
             }
         }
-        .onAppear {
-            // ランダムなスコアを生成（60-100点）
-            score = Int.random(in: 60...100)
-        }
+        .frame(height: 60)
     }
     
-    private var borderColor: Color {
-        switch score {
-        case 90...100:
-            return .yellow // 金色
-        case 80...89:
-            return .gray // 銀色
-        case 70...79:
-            return .orange // 銅色
-        default:
-            return .gray.opacity(0.3) // グレー
-        }
+    private var isToday: Bool {
+        Calendar.current.isDateInToday(date)
+    }
+    
+    private func scoreColor(for score: Int) -> Color {
+        if score >= 90 { return .yellow }
+        if score >= 80 { return .gray }
+        if score >= 70 { return .orange }
+        return .secondary.opacity(0.5)
     }
 }
 
-#Preview {
-    CalendarView()
+// 日付の拡張
+extension Date {
+    var startOfDay: Date {
+        Calendar.current.startOfDay(for: self)
+    }
 }
