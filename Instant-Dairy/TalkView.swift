@@ -5,75 +5,101 @@ struct TalkView: View {
     
     @StateObject private var speechRecognizer = SpeechRecognizer()
     @StateObject private var geminiService = GeminiAPIService()
+    @StateObject private var ttsManager = TextToSpeechManager()
     
-    @State private var isRecording = false
-    @State private var statusMessage = "会話を開始するには、画面をタップしてください"
-    @State private var errorMessage: String? = nil
+    // --- 状態管理 ---
+    @State private var conversationHistory: [String] = [] // 会話履歴
+    @State private var statusMessage = "タップして会話を開始"
+    @State private var currentEmotion: Emotion = .normal
+    @State private var isBlinking = false
+    
+    // --- 会話の状態 ---
+    enum ConversationState {
+        case idle, userTurn, aiTurn
+    }
+    @State private var conversationState: ConversationState = .idle
 
     var body: some View {
         VStack {
             Spacer()
 
-            Image(systemName: "ladybug.fill")
-                .font(.system(size: 150))
-                .foregroundStyle(.teal)
-                .symbolEffect(.pulse, options: .repeating, isActive: isRecording)
+            CharacterView(
+                emotion: currentEmotion,
+                // AIのターン（喋っている間）だけ口を開ける
+                mouthState: conversationState == .aiTurn && ttsManager.isSpeaking ? .open : .closed,
+                isBlinking: isBlinking
+            )
 
             Text(statusMessage)
                 .padding()
-
-            if let errorMessage = errorMessage {
-                Text(errorMessage)
-                    .foregroundStyle(.red)
-                    .padding()
-            }
-
+            
             Spacer()
         }
         .onTapGesture {
-            if !isRecording {
-                Task {
-                    await startConversation()
-                }
+            // アイドル状態の時だけ会話を開始
+            guard conversationState == .idle else { return }
+            Task {
+                await startConversation()
             }
+        }
+        .task {
+            await blinkTask()
         }
     }
     
     func startConversation() async {
-        isRecording = true
-        statusMessage = "話してください..."
+        statusMessage = "準備中..."
         
         do {
-            // 1. タイムアウト処理をバックグラウンドで開始
-                    Task {
-                        // 10秒待つ（テスト用。最終的には180秒にする）
-                        try? await Task.sleep(for: .seconds(10))
-                        
-                        // 2. 時間が来たら、録音を停止する
-                        // stopRecording()はメインスレッドで呼ばれる必要があるかもしれないので、念のためMainActor.runを使う
-                        await MainActor.run {
-                            // まだ録音中であれば停止する
-                            if isRecording {
-                                speechRecognizer.stopRecording()
-                            }
-                        }
-                    }
-            let transcribedText = try await speechRecognizer.transcribe()
+            try await speechRecognizer.requestPermissions()
+            conversationState = .userTurn // あなたのターン
+            
+            while true { // ターン制のループ
+                
+                if conversationState == .userTurn {
+                    statusMessage = "話してください..."
                     
-                    isRecording = false
-                    statusMessage = "日記を生成中..."
+                    let userText = try await speechRecognizer.transcribe()
+                    if userText.isEmpty { continue } // 何も話さなかった場合は、もう一度自分のターン
                     
-                    // geminiServiceの呼び出しもdo-catchの中に含める
-                    try await geminiService.generateDiaryAndScore(
-                        from: transcribedText,
+                    conversationHistory.append("User: \(userText)")
+                    conversationState = .aiTurn
+                }
+                
+                if conversationState == .aiTurn {
+                    statusMessage = "考え中..."
+                    
+                    // これまでの会話履歴を全てAIに渡す
+                    let fullConversation = conversationHistory.joined(separator: "\n")
+                    
+                    let (_, score, reply) = try await geminiService.generateDiaryAndScore(
+                        from: fullConversation,
                         modelContext: modelContext
                     )
                     
-                    statusMessage = "日記が作成されました！カレンダーを確認してください。"
+                    // 感情を更新
+                    updateEmotion(with: score)
                     
-                } catch {
-                    isRecording = false
-                    statusMessage = "エラーが発生しました:\(error.localizedDescription)"
+                    // AIの返事を履歴に追加し、喋らせる
+                    conversationHistory.append("AI: \(reply)")
+                    statusMessage = reply
+                    await ttsManager.speak(text: reply)
+                    
+                    // 喋り終えたら、またあなたのターン
+                    conversationState = .userTurn
+                }
+            }
+        } catch {
+            statusMessage = "エラー: \(error.localizedDescription)"
+            conversationState = .idle
         }
+    }
+
+    func blinkTask() async {
+        // ... (変更なし) ...
+    }
+    
+    func updateEmotion(with score: Int) {
+        // ... (変更なし) ...
     }
 }

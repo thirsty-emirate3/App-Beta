@@ -12,24 +12,24 @@ class SpeechRecognizer: NSObject, ObservableObject {
     private var task: SFSpeechRecognitionTask?
     private let recognizer: SFSpeechRecognizer?
     
+    // 無音検知用のタイマー
+    private var silenceTimer: Timer?
+    
     override init() {
         recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
         super.init()
     }
     
-    // 1. 許可申請だけを行う関数を新設
     func requestPermissions() async throws {
         guard await SFSpeechRecognizer.hasAuthorizationToRecognize() else {
             throw RecognizerError.notAuthorized
         }
-        
         await AVAudioApplication.requestRecordPermission()
-        guard await AVAudioApplication.shared.recordPermission == .granted else {
+        guard AVAudioApplication.shared.recordPermission == .granted else {
             throw RecognizerError.notPermitted
         }
     }
     
-    // 2. 許可がある前提で、録音と文字起こしだけを行う関数に修正
     func transcribe() async throws -> String {
         guard let recognizer = recognizer, recognizer.isAvailable else {
             throw RecognizerError.nilRecognizer
@@ -41,16 +41,20 @@ class SpeechRecognizer: NSObject, ObservableObject {
                 self.audioEngine = audioEngine
                 self.request = request
                 
-                self.task = recognizer.recognitionTask(with: request) { result, error in
+                self.task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                    guard let self = self else { return }
+                    
+                    // 無音検知タイマーをリセット
+                    self.resetSilenceTimer(continuation: continuation, result: result)
+                    
                     if let error = error {
-                        self.stopRecording()
-                        continuation.resume(throwing: error)
+                        self.stopAll(continuation: continuation, error: error)
                         return
                     }
                     
                     if let result = result, result.isFinal {
                         continuation.resume(returning: result.bestTranscription.formattedString)
-                        self.stopRecording()
+                        self.stopAll()
                     }
                 }
             } catch {
@@ -59,7 +63,27 @@ class SpeechRecognizer: NSObject, ObservableObject {
         }
     }
     
-    func stopRecording() {
+    // 無音検知タイマーを管理する関数
+    private func resetSilenceTimer(continuation: CheckedContinuation<String, Error>?, result: SFSpeechRecognitionResult?) {
+        silenceTimer?.invalidate()
+        silenceTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { [weak self] _ in
+            guard let self = self else { return }
+            
+            // 1.5秒間、新しい音声が来なかったら「話し終えた」と判断
+            if let result = result {
+                continuation?.resume(returning: result.bestTranscription.formattedString)
+            } else {
+                continuation?.resume(returning: "")
+            }
+            self.stopAll()
+        }
+    }
+    
+    func stopAll(continuation: CheckedContinuation<String, Error>? = nil, error: Error? = nil) {
+        if let error = error {
+            continuation?.resume(throwing: error)
+        }
+        silenceTimer?.invalidate()
         request?.endAudio()
         audioEngine?.stop()
         audioEngine?.inputNode.removeTap(onBus: 0)
@@ -71,9 +95,10 @@ class SpeechRecognizer: NSObject, ObservableObject {
     }
     
     private static func prepareEngine() throws -> (AVAudioEngine, SFSpeechAudioBufferRecognitionRequest) {
+        // ... (この関数の中身は変更なし)
         let audioEngine = AVAudioEngine()
         let request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = false
+        request.shouldReportPartialResults = true // 途中結果も取得するように変更
         
         let audioSession = AVAudioSession.sharedInstance()
         try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
@@ -92,7 +117,7 @@ class SpeechRecognizer: NSObject, ObservableObject {
     }
 }
 
-// 拡張機能は変更なし
+
 extension SFSpeechRecognizer {
     static func hasAuthorizationToRecognize() async -> Bool {
         await withCheckedContinuation { continuation in
