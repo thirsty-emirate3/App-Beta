@@ -1,60 +1,109 @@
 import SwiftUI
 
 struct DiaryDetailView: View {
-    // 1. 表示すべき日記データを、前の画面から受け取る
     let entry: DiaryEntry
+    @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                // イラスト（今は仮）
-                Image(systemName: "ladybug.fill")
-                    .font(.system(size: 100))
-                    .foregroundStyle(scoreColor(for: entry.score))
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.vertical)
+        ZStack {
+            scoreColor(for: entry.score)
+                .opacity(0.3)
+                .ignoresSafeArea()
 
-                // 日付とスコア
-                HStack {
-                    Text(entry.date, style: .date)
+            ScrollView {
+                VStack(spacing: 20) {
+                    // スコアを囲むカラフルな円
+                    Circle()
+                        .fill(scoreColor(for: entry.score).gradient)
+                        .frame(width: 120, height: 120)
+                        .overlay(
+                            Text("\(entry.score)")
+                                .font(.system(size: 60, weight: .bold, design: .rounded))
+                                .foregroundStyle(.white)
+                                .shadow(radius: 3)
+                        )
+                        .padding(.top)
+
+                    // 今日の日記（箇条書き、可愛いフォント、絵文字）
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Image(systemName: "calendar.day.badge")
+                            Text("今日のできごと")
+                        }
                         .font(.headline)
-                    Spacer()
-                    Text("\(entry.score)点")
-                        .font(.title)
-                        .fontWeight(.bold)
-                        .foregroundStyle(scoreColor(for: entry.score))
-                }
-                
-                // 日本語の日記
-                Text(entry.diaryText)
-                    .lineSpacing(6)
+                        .foregroundStyle(.secondary)
 
-                // 元の英語テキスト
-                VStack(alignment: .leading) {
-                    Text("元の会話")
-                        .font(.caption)
+                        Text(entry.diaryJP)
+                            .font(.system(.body, design: .rounded)) // 可愛いフォント
+                            .lineSpacing(5)
+                    }
+                    .cardStyle()
+
+                    // AIのフィードバック（日本語）
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Image(systemName: "bubble.left.fill")
+                            Text("先生からのフィードバック")
+                        }
+                        .font(.headline)
                         .foregroundStyle(.secondary)
-                    Text(entry.englishTranscription)
-                        .font(.caption)
-                        .italic()
-                        .foregroundStyle(.secondary)
+
+                        Text(entry.feedback)
+                            .font(.callout)
+                            .foregroundStyle(colorScheme == .dark ? .white : .black)
+                    }
+                    .cardStyle()
+
+                    // 英語原文 vs 添削文
+                    VStack(alignment: .leading, spacing: 15) {
+                        VStack(alignment: .leading) {
+                            Text("あなたの英語")
+                                .font(.caption).bold().foregroundStyle(.secondary)
+                            Text(entry.originalText)
+                                .font(.footnote)
+                                .italic()
+                        }
+                        Divider()
+                        VStack(alignment: .leading) {
+                            Text("修正後の英語")
+                                .font(.caption).bold().foregroundStyle(.secondary)
+                            Text(entry.revisedText)
+                                .font(.footnote)
+                                .foregroundStyle(scoreColor(for: entry.score))
+                        }
+                    }
+                    .cardStyle()
                 }
                 .padding()
-                .background(Color(.systemGray6))
-                .cornerRadius(10)
-                
-                Spacer()
             }
-            .padding()
         }
-        .navigationTitle("日記の詳細")
+        .navigationTitle(entry.date.formatted(date: .long, time: .omitted))
         .navigationBarTitleDisplayMode(.inline)
     }
-    
+
     private func scoreColor(for score: Int) -> Color {
-        if score >= 90 { return .yellow }
-        if score >= 80 { return .gray }
-        if score >= 70 { return .orange }
-        return .primary
+        switch score {
+        case 90...100: return .pink.opacity(0.8)
+        case 80..<90:  return .orange.opacity(0.8)
+        case 70..<80:  return .mint.opacity(0.8)
+        default:       return .gray.opacity(0.6)
+        }
+    }
+}
+
+struct CardViewModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.regularMaterial)
+            .cornerRadius(15)
+            .shadow(color: .black.opacity(0.05), radius: 3, x: 0, y: 2)
+    }
+}
+
+extension View {
+    func cardStyle() -> some View {
+        modifier(CardViewModifier())
     }
 }

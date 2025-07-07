@@ -12,9 +12,9 @@ class SpeechRecognizer: NSObject, ObservableObject {
     private var task: SFSpeechRecognitionTask?
     private let recognizer: SFSpeechRecognizer?
     
-    // 無音検知用のタイマー
-    private var silenceTimer: Timer?
-    
+    private var continuation: CheckedContinuation<String, Error>?
+    private var silenceTimer: Timer? // 無音を検知するためのタイマー
+
     override init() {
         recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
         super.init()
@@ -31,77 +31,79 @@ class SpeechRecognizer: NSObject, ObservableObject {
     }
     
     func transcribe() async throws -> String {
-        guard let recognizer = recognizer, recognizer.isAvailable else {
-            throw RecognizerError.nilRecognizer
-        }
+        reset()
         
         return try await withCheckedThrowingContinuation { continuation in
+            self.continuation = continuation
+            
             do {
                 let (audioEngine, request) = try Self.prepareEngine()
                 self.audioEngine = audioEngine
                 self.request = request
                 
-                self.task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                self.task = recognizer?.recognitionTask(with: request) { [weak self] result, error in
                     guard let self = self else { return }
                     
-                    // 無音検知タイマーをリセット
-                    self.resetSilenceTimer(continuation: continuation, result: result)
-                    
-                    if let error = error {
-                        self.stopAll(continuation: continuation, error: error)
-                        return
-                    }
-                    
-                    if let result = result, result.isFinal {
-                        continuation.resume(returning: result.bestTranscription.formattedString)
-                        self.stopAll()
+                    if let result = result {
+                        // ユーザーが話している間は、無音タイマーをリセットし続ける
+                        self.resetSilenceTimer(with: result.bestTranscription.formattedString)
+                        
+                        if result.isFinal {
+                            self.finish(with: .success(result.bestTranscription.formattedString))
+                        }
+                    } else if let error = error {
+                        self.finish(with: .failure(error))
                     }
                 }
             } catch {
+                self.finish(with: .failure(error))
+            }
+        }
+    }
+    
+    // ユーザーが話し終えたことを検知するためのタイマーを管理
+    private func resetSilenceTimer(with text: String) {
+        silenceTimer?.invalidate()
+        silenceTimer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: false) { [weak self] _ in
+            // 1.5秒間、新しい音声が来なかったら「話し終えた」と判断して処理を完了させる
+            self?.finish(with: .success(text))
+        }
+    }
+    
+    private func finish(with result: Result<String, Error>) {
+        if let continuation = self.continuation {
+            switch result {
+            case .success(let transcribedText):
+                continuation.resume(returning: transcribedText)
+            case .failure(let error):
                 continuation.resume(throwing: error)
             }
+            self.continuation = nil
         }
+        reset()
     }
     
-    // 無音検知タイマーを管理する関数
-    private func resetSilenceTimer(continuation: CheckedContinuation<String, Error>?, result: SFSpeechRecognitionResult?) {
-        silenceTimer?.invalidate()
-        silenceTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { [weak self] _ in
-            guard let self = self else { return }
-            
-            // 1.5秒間、新しい音声が来なかったら「話し終えた」と判断
-            if let result = result {
-                continuation?.resume(returning: result.bestTranscription.formattedString)
-            } else {
-                continuation?.resume(returning: "")
-            }
-            self.stopAll()
-        }
+    func stopRecording() { // 外部から強制的に止める場合
+        finish(with: .success(""))
     }
     
-    func stopAll(continuation: CheckedContinuation<String, Error>? = nil, error: Error? = nil) {
-        if let error = error {
-            continuation?.resume(throwing: error)
-        }
+    private func reset() {
         silenceTimer?.invalidate()
-        request?.endAudio()
+        task?.cancel()
         audioEngine?.stop()
         audioEngine?.inputNode.removeTap(onBus: 0)
-        task?.finish()
-        
         request = nil
         task = nil
-        audioEngine = nil
     }
     
     private static func prepareEngine() throws -> (AVAudioEngine, SFSpeechAudioBufferRecognitionRequest) {
-        // ... (この関数の中身は変更なし)
         let audioEngine = AVAudioEngine()
         let request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = true // 途中結果も取得するように変更
+        // 途中結果を取得して、無音検知に使う
+        request.shouldReportPartialResults = true
         
         let audioSession = AVAudioSession.sharedInstance()
-        try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
+        try audioSession.setCategory(.playAndRecord, mode: .measurement, options: .duckOthers)
         try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
         
         let inputNode = audioEngine.inputNode
@@ -116,7 +118,6 @@ class SpeechRecognizer: NSObject, ObservableObject {
         return (audioEngine, request)
     }
 }
-
 
 extension SFSpeechRecognizer {
     static func hasAuthorizationToRecognize() async -> Bool {

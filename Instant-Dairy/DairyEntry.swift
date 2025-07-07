@@ -1,19 +1,25 @@
+// DiaryEntry.swift を丸ごと置き換え
+
 import Foundation
 import SwiftData
 
 @Model
 final class DiaryEntry {
-    var id: UUID                 // ユニークなID
-    var date: Date               // 日付
-    var diaryText: String        // 日本語の日記
-    var score: Int               // スコア
-    var englishTranscription: String // 元の英語テキスト
+    var id: UUID
+    var date: Date
+    var score: Int
+    var originalText: String
+    var revisedText: String
+    var feedback: String
+    var diaryJP: String // 2. 日本語の日記を保存するプロパティを追加
 
-    init(date: Date, diaryText: String, score: Int, englishTranscription: String) {
+    init(date: Date, score: Int, originalText: String, revisedText: String, feedback: String, diaryJP: String) {
         self.id = UUID()
         self.date = date
-        self.diaryText = diaryText
         self.score = score
-        self.englishTranscription = englishTranscription
+        self.originalText = originalText
+        self.revisedText = revisedText
+        self.feedback = feedback
+        self.diaryJP = diaryJP
     }
 }

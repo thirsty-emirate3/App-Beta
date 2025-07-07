@@ -4,35 +4,44 @@ class TextToSpeechManager: NSObject, ObservableObject, AVSpeechSynthesizerDelega
     
     private var synthesizer = AVSpeechSynthesizer()
     
-    // Viewに「今喋っているかどうか」を通知するためのプロパティ
     @Published var isSpeaking = false
+    
+    // 2. 話し終わったことを通知するための continuation を追加
+    private var continuation: CheckedContinuation<Void, Never>?
     
     override init() {
         super.init()
-        // デリゲートを設定して、喋り始めと終わりを検知できるようにする
         synthesizer.delegate = self
     }
     
-    // この関数を呼ぶと、テキストを読み上げてくれる
-    func speak(text: String) {
-        let utterance = AVSpeechUtterance(string: text)
-        // 日本語の音声を設定
-        utterance.voice = AVSpeechSynthesisVoice(language: "ja-JP")
-        utterance.rate = 0.5 // 少しゆっくりめに
-        utterance.pitchMultiplier = 1.1 // 少し高めの声に
+    // 1. speak関数をasyncに変更
+    func speak(text: String) async {
+        // 新しい発言リクエストの前に、前の発言が残っていればキャンセルする
+        synthesizer.stopSpeaking(at: .immediate)
         
-        synthesizer.speak(utterance)
+        // checkedContinuationを使って、話し終わるまで待機可能にする
+        await withCheckedContinuation { continuation in
+            self.continuation = continuation
+            
+            let utterance = AVSpeechUtterance(string: text)
+            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+            utterance.rate = 0.5
+            utterance.pitchMultiplier = 1.1
+            
+            synthesizer.speak(utterance)
+        }
     }
     
     // --- AVSpeechSynthesizerDelegate のメソッド ---
     
-    // 読み上げが始まった時に呼ばれる
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         isSpeaking = true
     }
     
-    // 読み上げが終わった時に呼ばれる
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         isSpeaking = false
+        // 3. 話し終わったら、待機していた処理を再開させる
+        continuation?.resume()
+        continuation = nil
     }
 }
