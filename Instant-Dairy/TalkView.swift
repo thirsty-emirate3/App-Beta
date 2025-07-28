@@ -1,5 +1,16 @@
 import SwiftUI
 
+enum Emotion {
+    case normal
+    case smile
+    case thinking
+}
+
+enum MouthState {
+    case open
+    case closed
+}
+
 struct TalkView: View {
     @Environment(\.modelContext) private var modelContext
     //テストでは３０秒
@@ -38,11 +49,8 @@ struct TalkView: View {
 
             Spacer()
 
-            CharacterView(
-                emotion: currentEmotion,
-                mouthState: mouthState,
-                isBlinking: isBlinking
-            )
+            CharacterView()
+                .frame(width: 300, height: 400) // 適宜調整
 
             Text(statusMessage)
                 .padding()

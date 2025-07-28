@@ -1,68 +1,61 @@
+//
+//  ContentView.swift
+//  Instant-Dairy
+//
+//  Created by 須崎陽翔 on 2025/07/24.
+//
+
 import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    // 1. 設定画面で保存した値を読み込む
-    @AppStorage("isLockdownEnabled") private var isLockdownEnabled: Bool = false
-    @AppStorage("lockdownTimeInterval") private var lockdownTimeInterval: Double = 0
-    
-    // 2. 今日、すでに日記が作成されたかを確認する
-    @Query private var diaryEntries: [DiaryEntry]
-    private var hasCreatedDiaryToday: Bool {
-        // 今日の日付の日記があるかどうかをチェック
-        diaryEntries.contains { entry in
-            Calendar.current.isDateInToday(entry.date)
-        }
-    }
-    
-    // 3. ロックダウンが有効かどうかを判断する
-    private var isLockdownActive: Bool {
-        // 設定がONで、まだ今日の日記を書いていない場合のみチェック
-        guard isLockdownEnabled, !hasCreatedDiaryToday else {
-            return false
-        }
-        
-        let now = Date()
-        let lockdownTime = Date(timeIntervalSince1970: lockdownTimeInterval)
-        
-        // 現在時刻とロック時刻の「時」と「分」を比較
-        let nowComponents = Calendar.current.dateComponents([.hour, .minute], from: now)
-        let lockdownComponents = Calendar.current.dateComponents([.hour, .minute], from: lockdownTime)
-        
-        // 現在時刻がロック時刻を過ぎていれば、ロックダウンを有効にする
-        if let nowHour = nowComponents.hour, let nowMinute = nowComponents.minute,
-           let lockHour = lockdownComponents.hour, let lockMinute = lockdownComponents.minute {
-            return (nowHour > lockHour) || (nowHour == lockHour && nowMinute >= lockMinute)
-        }
-        
-        return false
-    }
+    @Environment(\.modelContext) private var modelContext
+    @Query private var items: [Item]
 
     var body: some View {
-        // 4. ロックダウンが有効ならTalkViewだけを、そうでなければタブバー全体を表示
-        if isLockdownActive {
-            // ロックダウン中は会話画面に直行
-            TalkView()
-        } else {
-            // 通常時はタブバーを表示
-            TabView {
-                TalkView()
-                    .tabItem {
-                        Label("Talk", systemImage: "mic.fill")
+        NavigationSplitView {
+            List {
+                ForEach(items) { item in
+                    NavigationLink {
+                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
+                    } label: {
+                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
                     }
-                
-                NavigationStack {
-                    CalendarView()
                 }
-                .tabItem {
-                    Label("Calendar", systemImage: "calendar")
+                .onDelete(perform: deleteItems)
+            }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    EditButton()
                 }
-                
-                SettingsView()
-                    .tabItem {
-                        Label("Settings", systemImage: "gear")
+                ToolbarItem {
+                    Button(action: addItem) {
+                        Label("Add Item", systemImage: "plus")
                     }
+                }
+            }
+        } detail: {
+            Text("Select an item")
+        }
+    }
+
+    private func addItem() {
+        withAnimation {
+            let newItem = Item(timestamp: Date())
+            modelContext.insert(newItem)
+        }
+    }
+
+    private func deleteItems(offsets: IndexSet) {
+        withAnimation {
+            for index in offsets {
+                modelContext.delete(items[index])
             }
         }
     }
+}
+
+#Preview {
+    ContentView()
+        .modelContainer(for: Item.self, inMemory: true)
 }

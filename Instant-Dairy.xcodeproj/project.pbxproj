@@ -7,49 +7,79 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		3BA3D65A2E18C549004F2BA3 /* GoogleGenerativeAI in Frameworks */ = {isa = PBXBuildFile; productRef = 3BA3D6592E18C549004F2BA3 /* GoogleGenerativeAI */; };
-		3BD8207C2E17EBA600D7BA3D /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3BD8207B2E17EBA600D7BA3D /* .gitignore */; };
+		3B440A0D2E32706A00FDF41A /* GoogleGenerativeAI in Frameworks */ = {isa = PBXBuildFile; productRef = 3B440A0C2E32706A00FDF41A /* GoogleGenerativeAI */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		3BA6BD192E16CA2A007B31E1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 3BA6BD002E16CA29007B31E1 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 3BA6BD072E16CA29007B31E1;
-			remoteInfo = "Instant-Dairy";
-		};
-		3BA6BD232E16CA2A007B31E1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 3BA6BD002E16CA29007B31E1 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 3BA6BD072E16CA29007B31E1;
-			remoteInfo = "Instant-Dairy";
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		3BA6BD082E16CA29007B31E1 /* Instant-Dairy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Instant-Dairy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B4408E42E326DFC00FDF41A /* Instant-Dairy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Instant-Dairy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BA6BD182E16CA2A007B31E1 /* Instant-DairyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Instant-DairyTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BA6BD222E16CA2A007B31E1 /* Instant-DairyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Instant-DairyUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BD8207B2E17EBA600D7BA3D /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		3BE703C92E31036C0027964E /* Girl.motionsync3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Girl.motionsync3.json; sourceTree = "<group>"; };
+		3BE703CA2E31036D0027964E /* Girl.model3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Girl.model3.json; sourceTree = "<group>"; };
+		3BE703CB2E31036D0027964E /* Girl.cdi3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Girl.cdi3.json; sourceTree = "<group>"; };
+		3BE703CC2E31036D0027964E /* Girl.moc3 */ = {isa = PBXFileReference; lastKnownFileType = file; path = Girl.moc3; sourceTree = "<group>"; };
+		3BE703CD2E31036D0027964E /* Girl.physics3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Girl.physics3.json; sourceTree = "<group>"; };
+		3BE703D32E3103870027964E /* texture_00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = texture_00.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		3BA6BD692E17C614007B31E1 /* Exceptions for "Instant-Dairy" folder in "Instant-Dairy" target */ = {
+		3B440A0B2E326E3500FDF41A /* Exceptions for "Instant-Dairy" folder in "Instant-Dairy" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Live2D/SDK/Framework/CMakeLists.txt,
+				Live2D/SDK/Framework/src/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Id/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Math/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Model/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Motion/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Physics/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Rendering/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Rendering/Metal/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Type/CMakeLists.txt,
+				Live2D/SDK/Framework/src/Utils/CMakeLists.txt,
 			);
-			target = 3BA6BD072E16CA29007B31E1 /* Instant-Dairy */;
+			target = 3B4408E32E326DFC00FDF41A /* Instant-Dairy */;
+		};
+		3B440A162E32793D00FDF41A /* Exceptions for "Instant-Dairy" folder in "Instant-Dairy" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Live2D/SDK/Framework/src/AppDelegate.mm,
+				Live2D/SDK/Framework/src/LAppLive2DManager.mm,
+				Live2D/SDK/Framework/src/LAppModel.mm,
+				Live2D/SDK/Framework/src/Rendering/Metal/CubismCommandBuffer_Metal.mm,
+				Live2D/SDK/Framework/src/Rendering/Metal/CubismOffscreenSurface_Metal.mm,
+				Live2D/SDK/Framework/src/Rendering/Metal/CubismRenderer_Metal.mm,
+				Live2D/SDK/Framework/src/Rendering/Metal/CubismRenderingInstanceSingleton_Metal.m,
+			);
+			target = 3B4408E32E326DFC00FDF41A /* Instant-Dairy */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		3B4408E52E326DFC00FDF41A /* Instant-Dairy */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3B440A0B2E326E3500FDF41A /* Exceptions for "Instant-Dairy" folder in "Instant-Dairy" target */,
+			);
+			path = "Instant-Dairy";
+			sourceTree = "<group>";
+		};
+		3B4408F52E326DFD00FDF41A /* Instant-DairyTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Instant-DairyTests";
+			sourceTree = "<group>";
+		};
+		3B4408FF2E326DFD00FDF41A /* Instant-DairyUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Instant-DairyUITests";
+			sourceTree = "<group>";
+		};
 		3BA6BD0A2E16CA29007B31E1 /* Instant-Dairy */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				3BA6BD692E17C614007B31E1 /* Exceptions for "Instant-Dairy" folder in "Instant-Dairy" target */,
+				3B440A162E32793D00FDF41A /* Exceptions for "Instant-Dairy" folder in "Instant-Dairy" target */,
 			);
 			path = "Instant-Dairy";
 			sourceTree = "<group>";
@@ -64,14 +94,29 @@
 			path = "Instant-DairyUITests";
 			sourceTree = "<group>";
 		};
+		3BE703DA2E3105710027964E /* Instant-Dairy */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Instant-Dairy";
+			sourceTree = "<group>";
+		};
+		3BE703EA2E3105730027964E /* Instant-DairyTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Instant-DairyTests";
+			sourceTree = "<group>";
+		};
+		3BE703F42E3105730027964E /* Instant-DairyUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Instant-DairyUITests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		3BA6BD052E16CA29007B31E1 /* Frameworks */ = {
+		3B4408E12E326DFC00FDF41A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3BA3D65A2E18C549004F2BA3 /* GoogleGenerativeAI in Frameworks */,
+				3B440A0D2E32706A00FDF41A /* GoogleGenerativeAI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -102,10 +147,22 @@
 		3BA6BCFF2E16CA29007B31E1 = {
 			isa = PBXGroup;
 			children = (
+				3BE703D32E3103870027964E /* texture_00.png */,
+				3BE703CC2E31036D0027964E /* Girl.moc3 */,
+				3BE703CB2E31036D0027964E /* Girl.cdi3.json */,
+				3BE703CA2E31036D0027964E /* Girl.model3.json */,
+				3BE703C92E31036C0027964E /* Girl.motionsync3.json */,
+				3BE703CD2E31036D0027964E /* Girl.physics3.json */,
 				3BD8207B2E17EBA600D7BA3D /* .gitignore */,
 				3BA6BD0A2E16CA29007B31E1 /* Instant-Dairy */,
 				3BA6BD1B2E16CA2A007B31E1 /* Instant-DairyTests */,
 				3BA6BD252E16CA2A007B31E1 /* Instant-DairyUITests */,
+				3BE703DA2E3105710027964E /* Instant-Dairy */,
+				3BE703EA2E3105730027964E /* Instant-DairyTests */,
+				3BE703F42E3105730027964E /* Instant-DairyUITests */,
+				3B4408E52E326DFC00FDF41A /* Instant-Dairy */,
+				3B4408F52E326DFD00FDF41A /* Instant-DairyTests */,
+				3B4408FF2E326DFD00FDF41A /* Instant-DairyUITests */,
 				3BA3D6582E18C549004F2BA3 /* Frameworks */,
 				3BA6BD092E16CA29007B31E1 /* Products */,
 			);
@@ -114,9 +171,9 @@
 		3BA6BD092E16CA29007B31E1 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				3BA6BD082E16CA29007B31E1 /* Instant-Dairy.app */,
 				3BA6BD182E16CA2A007B31E1 /* Instant-DairyTests.xctest */,
 				3BA6BD222E16CA2A007B31E1 /* Instant-DairyUITests.xctest */,
+				3B4408E42E326DFC00FDF41A /* Instant-Dairy.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,27 +181,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		3BA6BD072E16CA29007B31E1 /* Instant-Dairy */ = {
+		3B4408E32E326DFC00FDF41A /* Instant-Dairy */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 3BA6BD2C2E16CA2A007B31E1 /* Build configuration list for PBXNativeTarget "Instant-Dairy" */;
+			buildConfigurationList = 3B4409042E326DFD00FDF41A /* Build configuration list for PBXNativeTarget "Instant-Dairy" */;
 			buildPhases = (
-				3BA6BD042E16CA29007B31E1 /* Sources */,
-				3BA6BD052E16CA29007B31E1 /* Frameworks */,
-				3BA6BD062E16CA29007B31E1 /* Resources */,
+				3B4408E02E326DFC00FDF41A /* Sources */,
+				3B4408E12E326DFC00FDF41A /* Frameworks */,
+				3B4408E22E326DFC00FDF41A /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				3BA6BD0A2E16CA29007B31E1 /* Instant-Dairy */,
+				3B4408E52E326DFC00FDF41A /* Instant-Dairy */,
 			);
 			name = "Instant-Dairy";
 			packageProductDependencies = (
-				3BA3D6592E18C549004F2BA3 /* GoogleGenerativeAI */,
+				3B440A0C2E32706A00FDF41A /* GoogleGenerativeAI */,
 			);
 			productName = "Instant-Dairy";
-			productReference = 3BA6BD082E16CA29007B31E1 /* Instant-Dairy.app */;
+			productReference = 3B4408E42E326DFC00FDF41A /* Instant-Dairy.app */;
 			productType = "com.apple.product-type.application";
 		};
 		3BA6BD172E16CA2A007B31E1 /* Instant-DairyTests */ = {
@@ -158,7 +215,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				3BA6BD1A2E16CA2A007B31E1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				3BA6BD1B2E16CA2A007B31E1 /* Instant-DairyTests */,
@@ -181,7 +237,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				3BA6BD242E16CA2A007B31E1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				3BA6BD252E16CA2A007B31E1 /* Instant-DairyUITests */,
@@ -203,7 +258,7 @@
 				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
-					3BA6BD072E16CA29007B31E1 = {
+					3B4408E32E326DFC00FDF41A = {
 						CreatedOnToolsVersion = 16.4;
 					};
 					3BA6BD172E16CA2A007B31E1 = {
@@ -233,19 +288,18 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				3BA6BD072E16CA29007B31E1 /* Instant-Dairy */,
 				3BA6BD172E16CA2A007B31E1 /* Instant-DairyTests */,
 				3BA6BD212E16CA2A007B31E1 /* Instant-DairyUITests */,
+				3B4408E32E326DFC00FDF41A /* Instant-Dairy */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		3BA6BD062E16CA29007B31E1 /* Resources */ = {
+		3B4408E22E326DFC00FDF41A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3BD8207C2E17EBA600D7BA3D /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -266,7 +320,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		3BA6BD042E16CA29007B31E1 /* Sources */ = {
+		3B4408E02E326DFC00FDF41A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -289,20 +343,90 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		3BA6BD1A2E16CA2A007B31E1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 3BA6BD072E16CA29007B31E1 /* Instant-Dairy */;
-			targetProxy = 3BA6BD192E16CA2A007B31E1 /* PBXContainerItemProxy */;
-		};
-		3BA6BD242E16CA2A007B31E1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 3BA6BD072E16CA29007B31E1 /* Instant-Dairy */;
-			targetProxy = 3BA6BD232E16CA2A007B31E1 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
+		3B4409052E326DFD00FDF41A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 27Y9D38496;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[arch=*]" = (
+					"$(SRCROOT)/Instant-Dairy/Live2D/SDK/Framework/src",
+					"$(SRCROOT)/Instant-Dairy/Live2D/SDK/Core/include",
+					"$(SRCROOT)/Instant-Dairy",
+					"$(SRCROOT)/Instant-Dairy/L2DViewController",
+				);
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Instant-Dairy/Live2D/SDK/Core/lib",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-Dairy";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_BRIDGING_HEADER[arch=*]" = "Instant-Dairy/Instant-Dairy-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3B4409062E326DFD00FDF41A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 27Y9D38496;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[arch=*]" = (
+					"$(SRCROOT)/Instant-Dairy/Live2D/SDK/Framework/src",
+					"$(SRCROOT)/Instant-Dairy/Live2D/SDK/Core/include",
+					"$(SRCROOT)/Instant-Dairy",
+					"$(SRCROOT)/Instant-Dairy/L2DViewController",
+				);
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Instant-Dairy/Live2D/SDK/Core/lib",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-Dairy";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_BRIDGING_HEADER[arch=*]" = "Instant-Dairy/Instant-Dairy-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		3BA6BD2A2E16CA2A007B31E1 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -356,10 +480,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				"LIBRARY_SEARCH_PATHS[arch=*]" = "$(SRCROOT)/Instant-Dairy/Live2D/SDK/Core/lib";
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				"OTHER_LDFLAGS[arch=*]" = "-lLive2DCubismCore";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -412,94 +538,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				"LIBRARY_SEARCH_PATHS[arch=*]" = "$(SRCROOT)/Instant-Dairy/Live2D/SDK/Core/lib";
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				"OTHER_LDFLAGS[arch=*]" = "-lLive2DCubismCore";
 				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
-		3BA6BD2D2E16CA2A007B31E1 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "Instant-Dairy/Instant_Dairy.entitlements";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 27Y9D38496;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Instant-Dairy/Info.plist";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-Dairy";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 2.5;
-			};
-			name = Debug;
-		};
-		3BA6BD2E2E16CA2A007B31E1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "Instant-Dairy/Instant_Dairy.entitlements";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 27Y9D38496;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Instant-Dairy/Info.plist";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-Dairy";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 2.5;
 			};
 			name = Release;
 		};
@@ -512,6 +556,10 @@
 				DEVELOPMENT_TEAM = 27Y9D38496;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Instant-Dairy/Live2D/SDK/Core/lib",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 15.5;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-DairyTests";
@@ -519,6 +567,7 @@
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				"SWIFT_OBJC_BRIDGING_HEADER[arch=*]" = "Instant-Dairy/Instant-Dairy-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Instant-Dairy.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Instant-Dairy";
@@ -535,6 +584,10 @@
 				DEVELOPMENT_TEAM = 27Y9D38496;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Instant-Dairy/Live2D/SDK/Core/lib",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 15.5;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-DairyTests";
@@ -542,6 +595,7 @@
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				"SWIFT_OBJC_BRIDGING_HEADER[arch=*]" = "Instant-Dairy/Instant-Dairy-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Instant-Dairy.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Instant-Dairy";
@@ -596,20 +650,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3B4409042E326DFD00FDF41A /* Build configuration list for PBXNativeTarget "Instant-Dairy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B4409052E326DFD00FDF41A /* Debug */,
+				3B4409062E326DFD00FDF41A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		3BA6BD032E16CA29007B31E1 /* Build configuration list for PBXProject "Instant-Dairy" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3BA6BD2A2E16CA2A007B31E1 /* Debug */,
 				3BA6BD2B2E16CA2A007B31E1 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		3BA6BD2C2E16CA2A007B31E1 /* Build configuration list for PBXNativeTarget "Instant-Dairy" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				3BA6BD2D2E16CA2A007B31E1 /* Debug */,
-				3BA6BD2E2E16CA2A007B31E1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -646,7 +700,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		3BA3D6592E18C549004F2BA3 /* GoogleGenerativeAI */ = {
+		3B440A0C2E32706A00FDF41A /* GoogleGenerativeAI */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3BD8209A2E18C3D000D7BA3D /* XCRemoteSwiftPackageReference "generative-ai-swift" */;
 			productName = GoogleGenerativeAI;
