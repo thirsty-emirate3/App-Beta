@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3BA2696B2E3AEFE200DD7C29 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3BA2696A2E3AEFE200DD7C29 /* MetalKit.framework */; };
+		3BA2696D2E3AEFEB00DD7C29 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3BA2696C2E3AEFEB00DD7C29 /* Metal.framework */; };
 		3BA3D65A2E18C549004F2BA3 /* GoogleGenerativeAI in Frameworks */ = {isa = PBXBuildFile; productRef = 3BA3D6592E18C549004F2BA3 /* GoogleGenerativeAI */; };
 		3BD8207C2E17EBA600D7BA3D /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 3BD8207B2E17EBA600D7BA3D /* .gitignore */; };
 /* End PBXBuildFile section */
@@ -29,6 +31,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		3BA2696A2E3AEFE200DD7C29 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/MetalKit.framework; sourceTree = DEVELOPER_DIR; };
+		3BA2696C2E3AEFEB00DD7C29 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Metal.framework; sourceTree = DEVELOPER_DIR; };
 		3BA6BD082E16CA29007B31E1 /* Instant-Dairy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Instant-Dairy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BA6BD182E16CA2A007B31E1 /* Instant-DairyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Instant-DairyTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BA6BD222E16CA2A007B31E1 /* Instant-DairyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Instant-DairyUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -40,6 +44,16 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Live2D/Framework/src/Effect/CMakeLists.txt,
+				Live2D/Framework/src/Id/CMakeLists.txt,
+				Live2D/Framework/src/Math/CMakeLists.txt,
+				Live2D/Framework/src/Model/CMakeLists.txt,
+				Live2D/Framework/src/Motion/CMakeLists.txt,
+				Live2D/Framework/src/Physics/CMakeLists.txt,
+				Live2D/Framework/src/Rendering/CMakeLists.txt,
+				Live2D/Framework/src/Rendering/Metal/CMakeLists.txt,
+				Live2D/Framework/src/Type/CMakeLists.txt,
+				Live2D/Framework/src/Utils/CMakeLists.txt,
 			);
 			target = 3BA6BD072E16CA29007B31E1 /* Instant-Dairy */;
 		};
@@ -71,7 +85,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3BA2696B2E3AEFE200DD7C29 /* MetalKit.framework in Frameworks */,
 				3BA3D65A2E18C549004F2BA3 /* GoogleGenerativeAI in Frameworks */,
+				3BA2696D2E3AEFEB00DD7C29 /* Metal.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -95,6 +111,8 @@
 		3BA3D6582E18C549004F2BA3 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				3BA2696C2E3AEFEB00DD7C29 /* Metal.framework */,
+				3BA2696A2E3AEFE200DD7C29 /* MetalKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -424,6 +442,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				"CLANG_CXX_STANDARD_LIBRARY_HARDENING[arch=*]" = "libc++";
 				CODE_SIGN_ENTITLEMENTS = "Instant-Dairy/Instant_Dairy.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -431,7 +451,23 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[arch=*]" = (
+					"$(SRCROOT)/Instant-Dairy/Live2D/Sample",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Math",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Id",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Effect",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Rendering",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Utils",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Type",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Physics",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Motion",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Model",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Bridge",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Core/include",
+				);
 				INFOPLIST_FILE = "Instant-Dairy/Info.plist";
+				"INFOPLIST_FILE[sdk=*]" = "$(SRCROOT)/Instant-Dairy/GenerativeAI-Info.plist";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -447,14 +483,20 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Instant-Dairy/Live2D/Core/lib",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
+				"OTHER_LDFLAGS[arch=*]" = "-lc++";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-Dairy";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_BRIDGING_HEADER[arch=*]" = "Instant-Dairy/Live2D-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 2.5;
@@ -466,6 +508,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				"CLANG_CXX_STANDARD_LIBRARY_HARDENING[arch=*]" = "libc++";
 				CODE_SIGN_ENTITLEMENTS = "Instant-Dairy/Instant_Dairy.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -473,7 +517,23 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[arch=*]" = (
+					"$(SRCROOT)/Instant-Dairy/Live2D/Sample",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Math",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Utils",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Type",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Rendering",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Physics",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Motion",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Model",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Effect",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Framework/src/Id",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Bridge",
+					"$(SRCROOT)/Instant-Dairy/Live2D/Core/include",
+				);
 				INFOPLIST_FILE = "Instant-Dairy/Info.plist";
+				"INFOPLIST_FILE[sdk=*]" = "$(SRCROOT)/Instant-Dairy/GenerativeAI-Info.plist";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -489,14 +549,20 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Instant-Dairy/Live2D/Core/lib",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
+				"OTHER_LDFLAGS[arch=*]" = "-lc++";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sharu.Instant-Dairy";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_BRIDGING_HEADER[arch=*]" = "Instant-Dairy/Live2D-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 2.5;
@@ -511,6 +577,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 27Y9D38496;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_FILE[sdk=*]" = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				MACOSX_DEPLOYMENT_TARGET = 15.5;
 				MARKETING_VERSION = 1.0;
