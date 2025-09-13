@@ -1,0 +1,29 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "Girl.moc3",
+		"Textures": [
+			"Girl.1024/texture_00.png"
+		],
+		"Physics": "Girl.physics3.json",
+		"DisplayInfo": "Girl.cdi3.json",
+		"MotionSync": "Girl.motionsync3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": []
+		},
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen",
+				"ParamBrowLY",
+				"ParamBrowRY"
+			]
+		}
+	]
+}

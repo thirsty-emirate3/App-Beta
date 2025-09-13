@@ -1,0 +1,15 @@
+{
+  "name": "instant-dairy",
+  "version": "1.0.0",
+  "description": "Live2D AI Diary App",
+  "scripts": {
+    "dev": "cd web && npm run dev",
+    "build": "cd web && npm run build",
+    "preview": "cd web && npm run preview",
+    "install-deps": "cd web && npm install"
+  },
+  "keywords": ["live2d", "ai", "diary", "react"],
+  "author": "",
+  "license": "MIT"
+}
+
